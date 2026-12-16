@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -54 108 108">
+  <defs>
+    <g id="sail">
+      <rect width="4.5" height="45" x="-2.25" y="-45" rx="2.25" fill="#874633"/>
+      <rect width="16" height="35" x="-8" y="-50" rx="2" fill="#ab5427"/>
+      <rect width="15" height="34" x="-7.5" y="-51" rx="1.8" fill="#ffb65a"/>
+      <rect width="11" height="30" x="-5.5" y="-49" rx=".8" fill="#fff7d3"/>
+      <path d="M-6 -43H6M-6 -37H6M-6 -31H6M-6 -25H6" stroke="#d5914a" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <use href="#sail"/>
+  <use href="#sail" transform="rotate(90)"/>
+  <use href="#sail" transform="rotate(180)"/>
+  <use href="#sail" transform="rotate(270)"/>
+  <circle r="9" fill="#b43a36"/>
+  <circle r="6" cy="-1" fill="#f97242"/>
+  <circle r="4.5" cy="-1" fill="#ffcd38"/>
+  <circle r="1.65" cx="-1.5" cy="-2" fill="#fff1a5"/>
+</svg>
