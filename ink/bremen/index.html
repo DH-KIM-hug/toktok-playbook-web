@@ -41,8 +41,8 @@ p{margin:21px 0 0;font-size:clamp(18px,2.2vw,23px)}
  main{width:96%;padding-top:10px}h1{font-size:21px}h1 span{display:block;font-size:13px;padding:0;text-align:left}
  header{padding:0 2px 10px}a,button{font-size:15px;padding:6px 12px}.actions{gap:5px}a{padding:5px 10px;gap:2px}a span{display:none}
  nav{margin:12px 0;justify-content:center;gap:7px}
- .tabs button{min-height:41px}
- #pages{width:100%}#pages button{flex:1;white-space:nowrap;font-size:clamp(12px,3.65vw,15px);padding-inline:2px}
+ .tabs button{min-height:42px}
+ #pages,#size{width:100%}#pages button,#size button{flex:1;white-space:nowrap;font-size:clamp(12px,3.65vw,15px);padding-inline:2px}
  .spread{width:min(100%,540px);background:var(--paper)}
  #version{display:flex}
  figure{padding:8px;background:none!important}
@@ -61,25 +61,25 @@ p{margin:21px 0 0;font-size:clamp(18px,2.2vw,23px)}
 <div class="actions"><a id="hidden">숨은그림찾기 <span>↗</span></a><a id="diff">다른그림찾기 <span>↗</span></a></div></header>
 <nav aria-label="그림 보기">
 <div class="tabs" id="pages" role="group" aria-label="장면"><button>1장 · 길 위에서</button><button>2장 · 동물 탑</button><button>3장 · 도둑 소동</button></div>
-<div class="tabs" id="version" role="group" aria-label="그림 선택"><button>조정 전</button><button>조정 후</button></div>
-<div class="tabs" id="size" role="group" aria-label="확대할 동물"><button>당나귀</button><button>고양이</button><button>친구들</button><button>전체 장면</button></div>
+<div class="tabs" id="version" role="group" aria-label="그림 선택"><button>이전 그림</button><button>새 그림</button></div>
+<div class="tabs" id="size" role="group" aria-label="확대할 부분"><button>당나귀</button><button>고양이</button><button>친구들</button><button id="focus">도둑</button><button>전체 장면</button></div>
 </nav>
 <div class="spread">
-  <figure><figcaption id="prior">음영 조정 전</figcaption><div class="frame"><img id="old" draggable="false" alt=""></div></figure>
-  <figure><figcaption>음영 조정 후</figcaption><div class="frame"><img id="now" draggable="false" alt=""></div></figure>
+  <figure><figcaption id="prior">이전 그림</figcaption><div class="frame"><img id="old" draggable="false" alt=""></div></figure>
+  <figure><figcaption>새 그림</figcaption><div class="frame"><img id="now" draggable="false" alt=""></div></figure>
 </div>
 <p aria-live="polite"></p>
 <button id="compare">처음 SVG와 비교</button>
 </main>
 <script>
-const slides=[{"title":"브레멘으로 가는 친구들","text":"네 친구가 노래하며 브레멘으로 가요.","old":"previous/bremen-1.webp","now":"pictures/bremen-1.webp?v=2","pen":"../pictures/bremen-1.webp"},{"title":"친구들이 쌓은 탑","text":"네 친구가 서로의 등에 올라섰어요.","old":"previous/bremen-2.webp","now":"pictures/bremen-2.webp?v=2","pen":"../pictures/bremen-2.webp"},{"title":"도둑을 쫓아낸 고양이","text":"고양이가 도둑의 손을 할퀴었어요.","old":"previous/bremen-3.webp","now":"pictures/bremen-3.webp?v=2","pen":"../pictures/bremen-3.webp"}],play='../bremen.html'
+const slides=[{"title":"브레멘으로 가는 친구들","text":"네 친구가 노래하며 브레멘으로 가요.","old":"previous/bremen-1.webp?v=3","now":"pictures/bremen-1.webp?v=3","pen":"../pictures/bremen-1.webp"},{"title":"친구들이 쌓은 탑","text":"네 친구가 서로의 등에 올라섰어요.","old":"previous/bremen-2.webp?v=3","now":"pictures/bremen-2.webp?v=3","pen":"../pictures/bremen-2.webp"},{"title":"도둑을 쫓아낸 고양이","text":"고양이가 도둑의 손을 할퀴었어요.","old":"previous/bremen-3.webp?v=3","now":"pictures/bremen-3.webp?v=3","pen":"../pictures/bremen-3.webp"}],play='../bremen.html'
 const q=s=>document.querySelector(s)
 const main=q('main')
-const views=['donkey','cat','group','scene']
+const views=['donkey','cat','group','robbers','scene']
 const detail=[
-  [[137,306,330,313],[717,355,272,231],[134,286,1059,366]],
-  [[291,329,442,382],[378,295,246,207],[257,235,496,483]],
-  [[813,271,304,270],[244,328,238,218],[222,253,606,467]]
+  [[137,306,330,313],[717,355,272,231],[134,286,1059,366],[17,38,591,436]],
+  [[291,329,442,382],[378,295,246,207],[257,235,496,483],[289,24,760,687]],
+  [[813,271,304,270],[244,328,238,218],[222,253,606,467],[193,263,471,317]]
 ]
 let page=1,zoom=0,old=false,pen=false
 function pick(group,active){
@@ -95,14 +95,15 @@ function show(){
   style.setProperty('--top',-100*y/h+'%')
   main.classList.toggle('old',old)
   pick('#pages',page);pick('#version',old?0:1);pick('#size',zoom)
-  q('#prior').textContent=pen?'처음 SVG':'음영 조정 전'
-  q('#version button').textContent=pen?'처음 SVG':'조정 전'
-  q('#compare').textContent=pen?'음영 조정 전과 비교':'처음 SVG와 비교'
+  q('#focus').textContent=page===0?'마을':'도둑'
+  q('#prior').textContent=pen?'처음 SVG':'이전 그림'
+  q('#version button').textContent=pen?'처음 SVG':'이전 그림'
+  q('#compare').textContent=pen?'이전 그림과 비교':'처음 SVG와 비교'
   for(const key of ['old','now']){
     const img=q('#'+key)
     const src=key==='old'&&pen?s.pen:s[key]
     if(img.getAttribute('src')!==src)img.src=src
-    img.alt=s.title+' · '+(key==='old'?q('#prior').textContent:'음영 조정 후')
+    img.alt=s.title+' · '+(key==='old'?q('#prior').textContent:'새 그림')
   }
   q('p').textContent=s.text
   for(const mode of ['hidden','diff'])q('#'+mode).href=play+'#'+mode+'/bremen/'+page
@@ -111,7 +112,7 @@ function openPage(){
   const [num,view]=location.hash.slice(1).split('/')
   const n=Number(num)-1
   page=Number.isInteger(n)&&slides[n]?n:1
-  zoom=view===undefined && page===1?2:Math.max(0,views.indexOf(view))
+  zoom=views.includes(view)?views.indexOf(view):views.indexOf(page===0?'scene':'robbers')
   show()
 }
 function go(n){
