@@ -1,0 +1,15 @@
+{
+  "name": "톡톡 놀이북",
+  "short_name": "톡톡 놀이북",
+  "id": "./",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faebc8",
+  "theme_color": "#faebc8",
+  "icons": [
+    {"src": "./icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "./icon-512.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}
