@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:">
+<title>브레멘 음악대 · 톡톡 놀이북</title>
+<style>
+@font-face{font-family:Smile;src:url('../SchoolSmile.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#253a41;--green:#16594d;--red:#ac4126;--line:#dccbad;--paper:#fffcf2}
+body{margin:0;color:var(--ink);font:18px/1.35 Smile,system-ui,sans-serif;background:#faf0d9;word-break:keep-all}
+main{max-width:1280px;width:95%;margin:auto;padding:18px 0;text-align:center}
+header,nav,.tabs,.actions,.spread{display:flex;align-items:center;justify-content:center;gap:8px}
+header{justify-content:space-between;border-bottom:1.5px solid var(--line);padding-bottom:13px}
+h1{margin:0;color:var(--green);font:inherit;font-size:26px}
+h1 span{font-size:16px;color:#866344;padding-right:15px}
+button,a{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:17px;min-height:44px;border:none;background:none;color:inherit;cursor:pointer;text-decoration:none;border-radius:30px;padding:6px 15px;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #328879;outline-offset:3px}
+a{color:#fffaf1;background:var(--green);gap:7px}
+a:last-child{background:var(--red)}
+a span{font:18px system-ui}
+nav{margin:14px 0;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tabs{padding:3px;background:#eadcc1;border-radius:32px;gap:2px}
+.tabs button[aria-pressed=true]{color:var(--green);background:var(--paper);box-shadow:0 2px 3px #82652b25}
+#pages button[aria-pressed=true]{color:var(--paper);background:var(--green)}
+.spread{width:min(100%,max(680px,calc((100svh - 260px) * var(--ratio) * 2)));margin:0 auto;border-radius:16px;background:var(--paper);box-shadow:0 2px #e7d5af,0 5px #fffbf1,0 7px #d8bf8f,0 12px 20px #81522220;gap:0;overflow:hidden}
+figure{flex:1;min-width:0;margin:0;padding:9px 11px 12px}
+figure:first-child{background:linear-gradient(90deg,transparent 92%,#764e210e 98%,#80552930)}
+figure+figure{background:linear-gradient(270deg,transparent 92%,#764e210e 98%,#80552930)}
+figcaption{color:#836348;font-size:18px;margin-bottom:7px}
+figure+figure figcaption{color:var(--red)}
+.frame{border-radius:7px;overflow:hidden;position:relative;aspect-ratio:var(--ratio);background:#f5e8cd}
+img{display:block;width:var(--width);position:absolute;left:var(--left);top:var(--top);height:auto;user-select:none;pointer-events:none}
+p{margin:21px 0 0;font-size:clamp(18px,2.2vw,23px)}
+#version{display:none}
+@media(max-width:700px){
+ main{width:96%;padding-top:10px}h1{font-size:21px}h1 span{display:block;font-size:13px;padding:0;text-align:left}
+ header{padding:0 2px 10px}a,button{font-size:15px;padding:6px 12px}.actions{gap:5px}a{padding:5px 10px;gap:2px}a span{display:none}
+ nav{margin:12px 0;justify-content:center;gap:7px}
+ .tabs button{min-height:41px}
+ #pages{width:100%}#pages button{flex:1;white-space:nowrap;font-size:clamp(12px,3.65vw,15px);padding-inline:2px}
+ .spread{width:min(100%,540px);background:var(--paper)}
+ #version{display:flex}
+ figure{padding:8px;background:none!important}
+ figure:first-child,main.old figure+figure,figcaption{display:none}
+ main.old figure:first-child{display:block}
+ p{margin:19px 8px 0}
+}
+@media(max-width:365px){
+ button,a{font-size:14px;padding:4px 8px}
+ h1{font-size:17px}
+}
+</style></head>
+<body>
+<main>
+<header><h1><span>톡톡 놀이북</span>브레멘 음악대</h1>
+<div class="actions"><a id="hidden">숨은그림찾기 <span>↗</span></a><a id="diff">다른그림찾기 <span>↗</span></a></div></header>
+<nav aria-label="그림 보기">
+<div class="tabs" id="pages" role="group" aria-label="장면"><button>1장 · 길 위에서</button><button>2장 · 동물 탑</button><button>3장 · 도둑 소동</button></div>
+<div class="tabs" id="version" role="group" aria-label="그림 선택"><button>원래 그림</button><button>새 그림</button></div>
+<div class="tabs" id="size" role="group" aria-label="그림 크기"><button>동물 확대</button><button>전체 장면</button></div>
+</nav>
+<div class="spread">
+  <figure><figcaption>원래 그림</figcaption><div class="frame"><img id="old" draggable="false" alt=""></div></figure>
+  <figure><figcaption>새 그림</figcaption><div class="frame"><img id="now" draggable="false" alt=""></div></figure>
+</div>
+<p aria-live="polite"></p>
+</main>
+<script>
+const slides=[{"title":"브레멘으로 가는 친구들","text":"네 친구가 노래하며 브레멘으로 가요.","old":"../pictures/bremen-1.webp","now":"pictures/bremen-1.webp"},{"title":"친구들이 쌓은 탑","text":"네 친구가 서로의 등에 올라섰어요.","old":"../pictures/bremen-2.webp","now":"pictures/bremen-2.webp"},{"title":"도둑을 쫓아낸 고양이","text":"고양이가 도둑의 손을 할퀴었어요.","old":"../pictures/bremen-3.webp","now":"pictures/bremen-3.webp"}],play='../bremen.html'
+const q=s=>document.querySelector(s)
+const main=q('main')
+const detail=[[456,340,299,298],[257,235,496,483],[222,253,606,467]]
+let page=1,full=false,old=false
+function pick(group,active){
+  Array.from(q(group).children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===active)))
+}
+function show(){
+  const s=slides[page]
+  const [x,y,w,h]=full?[0,0,1200,760]:detail[page]
+  const style=main.style
+  style.setProperty('--ratio',String(w/h))
+  style.setProperty('--width',120000/w+'%')
+  style.setProperty('--left',-100*x/w+'%')
+  style.setProperty('--top',-100*y/h+'%')
+  main.classList.toggle('old',old)
+  pick('#pages',page);pick('#version',old?0:1);pick('#size',+full)
+  for(const key of ['old','now']){
+    const img=q('#'+key)
+    if(img.getAttribute('src')!==s[key])img.src=s[key]
+    img.alt=s.title+' · '+(key==='old'?'원래 그림':'새 그림')
+  }
+  q('p').textContent=s.text
+  for(const mode of ['hidden','diff'])q('#'+mode).href=play+'#'+mode+'/bremen/'+page
+}
+function openPage(){
+  const n=Number(location.hash.slice(1))-1
+  page=Number.isInteger(n)&&slides[n]?n:1
+  show()
+}
+function go(n){
+  if(n<0||n>=slides.length)return
+  history.replaceState(null,'','#'+(n+1))
+  openPage()
+}
+Array.from(q('#pages').children).forEach((b,n)=>b.onclick=()=>go(n))
+Array.from(q('#version').children).forEach((b,n)=>b.onclick=()=>{old=!n;show()})
+Array.from(q('#size').children).forEach((b,n)=>b.onclick=()=>{full=!!n;show()})
+addEventListener('hashchange',openPage)
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  if(e.key==='ArrowRight')go(page+1)
+  if(e.key==='ArrowLeft')go(page-1)
+})
+openPage()
+</script>
+</body>
+</html>
