@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>톡톡 놀이북 · 그림 비교</title>
+<title>톡톡 놀이책 · 그림 비교</title>
 <style>
 @font-face{font-family:Smile;src:url(../SchoolSmile.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Pretendard;font-weight:100 900;src:url(../PretendardVariable.woff2) format('woff2');font-display:swap}
@@ -78,7 +78,7 @@ footer svg{height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linec
 <body>
 <main>
 <header>
-  <h1>톡톡 놀이북 <small id="group"></small> <a href="all.html">모두 보기</a></h1>
+  <h1>톡톡 놀이책 <small id="group"></small> <a href="all.html">모두 보기</a></h1>
   <nav class="shelf" aria-label="동화 고르기">
     <button id="prev" aria-label="이전 동화"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
     <select id="story" aria-label="동화"></select>
@@ -149,7 +149,7 @@ function show(hash=location.hash){
   const s=stories[idx],scene=s.pages[page]
   el('group').textContent=s.group+' · '+(idx+1)+' / '+stories.length
   list.value=s.id
-  document.title=s.title+' '+(page+1)+'장 · 톡톡 놀이북'
+  document.title=s.title+' '+(page+1)+'장 · 톡톡 놀이책'
   const file=i=>'pictures/'+s.id+'-'+(i+1)+'.webp'
   for(const [i,t] of tabs.entries()){
     if(t.firstChild.getAttribute('src')!==file(i))t.firstChild.src=file(i)
