@@ -97,7 +97,7 @@ function listen(button,file){
   active=button
   button.setAttribute('aria-pressed','true')
   get('message').textContent=''
-  audio.src='../'+file
+  audio.src='../'+file+(file.startsWith('sounds/')?'':'?v=ko88')
   audio.play().catch(()=>{
     if(active!==button)return
     stop()
